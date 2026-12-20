@@ -1,17 +1,48 @@
-# lab1
+# Лабораторна робота №1 — знайомство з Dart і Flutter
 
-A new Flutter project.
+**Студент:** Пелип Дмитро  
+**Група:** ІПЗз-31  
+**Варіант:** 9
 
-## Getting Started
+## Мета роботи
 
-This project is a starting point for a Flutter application.
+Підготувати середовище розробки Flutter, створити простий застосунок, запустити його на Android-емуляторі та зібрати APK.
 
-A few resources to get you started if this is your first Flutter project:
+## Індивідуальне завдання
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+| Параметр | Значення |
+|---|---|
+| Колір теми (`seedColor`) | `Colors.yellow` |
+| Крок лічильника | `+2` за натискання |
+| Іконка кнопки | `Icons.person` |
+| Заголовок застосунку | `ІПЗз-31: Dmytro's first Flutter App` |
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Застосунок показує лічильник. Після кожного натискання плаваючої кнопки з іконкою людини значення збільшується на 2.
+
+## Запуск
+
+В Android Studio вибрати Android-емулятор у списку пристроїв і натиснути **Run**.
+
+Або виконати з кореня проєкту:
+
+```powershell
+flutter run
+```
+
+## Збірка APK
+
+```powershell
+flutter build apk --release
+```
+
+Після успішної збірки APK буде доступний за шляхом:
+
+```
+build/app/outputs/flutter-apk/app-release.apk
+```
+
+## Результат
+
+Застосунок зібрано у release APK та запущено на Android-емуляторі. APK можна завантажити на [Appetize.io](https://appetize.io/) для запуску в браузері.
+
+**Посилання на Appetize.io:** додати після завантаження APK.
