@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Звіт — лабораторна робота №6</title>
+<style>
+@page { size: Letter; margin: 0.72in 0.78in 0.7in; }
+* { box-sizing: border-box; }
+body { font-family: Arial, "Segoe UI", sans-serif; color: #20242c; font-size: 11.5pt; line-height: 1.48; margin: 0; }
+.page { page-break-after: always; min-height: 9.55in; position: relative; }
+.page:last-child { page-break-after: auto; }
+h1 { font-size: 24pt; line-height: 1.2; margin: 0 0 22pt; color: #1e2a44; }
+h2 { font-size: 17pt; margin: 0 0 15pt; color: #1e2a44; }
+h3 { font-size: 12.5pt; margin: 16pt 0 5pt; color: #263b63; }
+p { margin: 0 0 10pt; }
+ul { padding-left: 22pt; margin: 5pt 0 12pt; }
+li { margin: 3pt 0; }
+.cover { display: flex; flex-direction: column; justify-content: center; text-align: center; }
+.cover .eyebrow { text-transform: uppercase; letter-spacing: 1.5pt; color: #65718a; font-size: 10pt; margin-bottom: 26pt; }
+.cover h1 { font-size: 27pt; margin: 0 0 12pt; }
+.cover .subtitle { font-size: 15pt; color: #5367a0; margin-bottom: 55pt; }
+.meta { width: 78%; margin: 0 auto; text-align: left; border-top: 1px solid #d9deea; padding-top: 18pt; }
+.meta p { margin: 0 0 9pt; }
+.cover .date { margin-top: 65pt; color: #687286; font-size: 10pt; }
+.callout { border-left: 4px solid #5367e8; background: #f3f5ff; padding: 10pt 13pt; margin: 12pt 0; }
+table { width: 100%; border-collapse: collapse; margin: 8pt 0 12pt; font-size: 10.5pt; }
+th, td { border: 1px solid #d7dce6; padding: 7pt 8pt; text-align: left; vertical-align: top; }
+th { background: #f1f3f7; color: #263b63; }
+code { font-family: Consolas, monospace; background: #f1f2f5; padding: 1pt 3pt; font-size: 10pt; }
+a { color: #3558bd; text-decoration: none; overflow-wrap: anywhere; }
+.screenshot-title { text-align: center; margin-bottom: 4pt; }
+.screenshot-note { text-align: center; color: #596274; font-size: 10.5pt; margin: 0 auto 12pt; max-width: 6.7in; }
+.shot-wrap { display: flex; justify-content: center; }
+.shot { max-height: 6.55in; max-width: 4.2in; width: auto; object-fit: contain; border: 1px solid #ccd2dd; border-radius: 12px; }
+.links { margin-top: 14pt; }
+.footer { position: absolute; bottom: 0; width: 100%; border-top: 1px solid #e0e3e9; padding-top: 6pt; font-size: 9pt; color: #778093; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+<section class="page cover">
+  <div class="eyebrow">Звіт з лабораторної роботи</div>
+  <h1>Лабораторна робота №6</h1>
+  <div class="subtitle">Базові віджети інтерфейсу Flutter</div>
+  <div class="meta">
+    <p><strong>Виконав:</strong> Пелип Дмитро</p>
+    <p><strong>Група:</strong> ІПЗз-31</p>
+    <p><strong>Варіант:</strong> 9</p>
+    <p><strong>Середовище:</strong> Flutter, Dart, Android Studio, Android Emulator</p>
+  </div>
+  <div class="date">2026</div>
+</section>
+
+<section class="page">
+  <h2>Мета та завдання роботи</h2>
+  <p><strong>Мета:</strong> закріпити навички побудови мобільного інтерфейсу у Flutter, створивши екрани авторизації, реєстрації та відновлення паролю й організувавши переходи між ними.</p>
+  <p><strong>Завдання:</strong> реалізувати форму входу з переходами до створення облікового запису та відновлення паролю; додати перевірку введених полів, елементи керування та демонстраційні повідомлення після надсилання форм.</p>
+
+  <h3>Структура застосунку</h3>
+  <table>
+    <thead><tr><th>Екран</th><th>Елементи та поведінка</th></tr></thead>
+    <tbody>
+      <tr><td>Авторизація</td><td>Логін, пароль із перемикачем видимості, вхід, перехід до реєстрації та відновлення паролю.</td></tr>
+      <tr><td>Реєстрація</td><td>Ім’я користувача, логін, пароль, перевірка мінімальної довжини пароля та кнопка реєстрації.</td></tr>
+      <tr><td>Відновлення паролю</td><td>Поле логіна або email, кнопка надсилання запиту та повернення до входу.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Реалізація</h3>
+  <p>Точка входу розташована у файлі <code>lib/main_lab6.dart</code>. Для кожного екрана створено окремий віджет стану. Спільну структуру сторінок формує віджет <code>_AuthPage</code>, який розміщує логотип, заголовок, пояснення та вміст форми.</p>
+  <p>Інтерфейс побудовано з віджетів <code>Scaffold</code>, <code>SafeArea</code>, <code>SingleChildScrollView</code>, <code>Form</code>, <code>TextFormField</code>, <code>ElevatedButton</code>, <code>OutlinedButton</code> та <code>TextButton</code>. Для переходів між екранами застосовано <code>Navigator</code> і <code>MaterialPageRoute</code>. Контролери текстових полів звільняються у методі <code>dispose()</code>.</p>
+  <p>Обов’язкові поля не можуть бути порожніми; пароль під час реєстрації має містити щонайменше шість символів. Після успішної локальної перевірки форми застосунок показує діалогове підтвердження. Реальна серверна авторизація до демонстраційної роботи не підключена.</p>
+
+  <div class="callout"><strong>Підсумок реалізації:</strong> стартовий екран відкриває потрібні форми, а з екранів реєстрації та відновлення можна повернутися назад до входу.</div>
+
+  <h3>Запуск і посилання</h3>
+  <p>Команда запуску з кореня проєкту: <code>flutter run -t lib/main_lab6.dart</code></p>
+  <p>APK для завантаження: <code>build/app/outputs/flutter-apk/app-release.apk</code></p>
+  <div class="links">
+    <p><strong>Демонстрація в Appetize:</strong><br><a href="https://appetize.io/app/b_ujj276trsqcv527mu5epjpzqqe">https://appetize.io/app/b_ujj276trsqcv527mu5epjpzqqe</a></p>
+    <p><strong>Репозиторій:</strong><br><a href="https://github.com/DPelyp/labs_cross_platf">https://github.com/DPelyp/labs_cross_platf</a></p>
+  </div>
+  <div class="footer"><span>Лабораторна робота №6</span><span>Пелип Дмитро · ІПЗз-31</span></div>
+</section>
+
+<section class="page">
+  <h2 class="screenshot-title">Екран авторизації</h2>
+  <p class="screenshot-note">Стартова сторінка з полями логіна та пароля, дією входу й посиланнями на суміжні форми.</p>
+  <div class="shot-wrap"><img class="shot" src="assets/lab6_login.png" alt="Скріншот екрана авторизації"></div>
+  <div class="footer"><span>Рисунок 1 — Екран авторизації</span><span>Лабораторна робота №6</span></div>
+</section>
+
+<section class="page">
+  <h2 class="screenshot-title">Екран реєстрації</h2>
+  <p class="screenshot-note">Форма створення облікового запису: ім’я користувача, логін і пароль із перевіркою введення.</p>
+  <div class="shot-wrap"><img class="shot" src="assets/lab6_signup.png" alt="Скріншот екрана реєстрації"></div>
+  <div class="footer"><span>Рисунок 2 — Екран реєстрації</span><span>Лабораторна робота №6</span></div>
+</section>
+
+<section class="page">
+  <h2 class="screenshot-title">Екран відновлення паролю</h2>
+  <p class="screenshot-note">Користувач вводить логін або адресу електронної пошти та надсилає демонстраційний запит.</p>
+  <div class="shot-wrap"><img class="shot" src="assets/lab6_recovery.png" alt="Скріншот екрана відновлення паролю"></div>
+  <div class="footer"><span>Рисунок 3 — Екран відновлення паролю</span><span>Лабораторна робота №6</span></div>
+</section>
+
+<section class="page">
+  <h2>Висновок</h2>
+  <p>У ході лабораторної роботи створено мобільний Flutter-застосунок із трьома пов’язаними екранами: авторизації, реєстрації та відновлення паролю. Форми мають перевірку обов’язкових даних, пароль під час реєстрації перевіряється на мінімальну довжину, а успішне надсилання демонструється діалоговим повідомленням.</p>
+  <p>Під час виконання закріплено використання базових віджетів Flutter, керування станом форми, контролерів введення й навігації між маршрутами. Застосунок запускається окремою точкою входу <code>lib/main_lab6.dart</code>.</p>
+  <h3>Посилання на результат</h3>
+  <p><strong>Appetize:</strong> <a href="https://appetize.io/app/b_ujj276trsqcv527mu5epjpzqqe">https://appetize.io/app/b_ujj276trsqcv527mu5epjpzqqe</a></p>
+  <p><strong>GitHub:</strong> <a href="https://github.com/DPelyp/labs_cross_platf">https://github.com/DPelyp/labs_cross_platf</a></p>
+  <div class="footer"><span>Лабораторна робота №6</span><span>Пелип Дмитро · ІПЗз-31</span></div>
+</section>
+</body></html>
